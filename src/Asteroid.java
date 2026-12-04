@@ -28,8 +28,8 @@ public class Asteroid {
     public Asteroid(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx = 0;
-        dy = 5;
+        dx = 3;
+        dy = 4;
         width = 60;
         height = 60;
         isAlive = true;
@@ -40,16 +40,36 @@ public class Asteroid {
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
+        wrap();
         xpos = xpos + dx;
         ypos = ypos + dy;
         hitBox = new Rectangle(xpos, ypos, width, height);
     }
 
-    //todo: make a method called bounce
+    public void wrap(){
+        System.out.println(ypos);
 
-    //todo: make it counce off the otherwall
+        if(ypos > 700){//bottom wall
+            ypos = 0;
+        }
 
-    //todo: make it bounce off the top and the bottom
+        if(ypos < 0){//bottom wall
+            ypos = 700;
+        }
+
+        if(xpos>1000){
+            xpos = 0;
+        }
+
+        if(xpos<0){
+            xpos = 1000;
+        }
+
+    }
+
+   //todo:make a method called wrap
+
+
 
 
 }
